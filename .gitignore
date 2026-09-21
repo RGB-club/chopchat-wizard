@@ -1,0 +1,10 @@
+# Build artifacts
+/dist/
+/src/*.egg-info/
+/src/chopchat_wizard/__pycache__/
+/tests/__pycache__/
+/.pytest_cache/
+# Local secrets — never commit
+.env
+__pycache__/
+*.pyc
