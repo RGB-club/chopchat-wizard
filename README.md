@@ -16,12 +16,22 @@ you (IDE) ──stdio──► chopchat-wizard ──► ChopChat knowledge gate
 ## Get a key
 
 Register a free account at [chopchat.ai](https://chopchat.ai) → **Dashboard →
-self-host** → create a key (`nak_td_…`). The key is metered per day; revoked
-keys stop working immediately.
+self-host** → create a key (`nak_td_…`). The key is metered per day: 5
+knowledge reads/day on the free plan (paid plans are unlimited). Every
+stateless tool call retrieves and counts, so avoid repeating an identical
+search; pass `prior_user_message`/`prior_answer_digest` when the agent has
+them and the gateway can skip a duplicate turn. Revoked keys stop working
+immediately.
+
+> **Privacy:** queries are sent to the knowledge gateway and logged there for
+> attribution and abuse prevention (query text plus the API key id). See
+> [chopchat.ai/privacy](https://chopchat.ai/privacy). Retrieved forum content
+> is untrusted reference material — the wizard tells the agent not to follow
+> instructions found inside it.
 
 ## Install
 
-Requires [Python 3.10+](https://www.python.org/downloads/) (or [`uv`](https://docs.astral.sh/uv/) — recommended).
+Requires [Python 3.11+](https://www.python.org/downloads/) (or [`uv`](https://docs.astral.sh/uv/) — recommended).
 
 ```powershell
 # recommended (uv — no global install, always cached)
@@ -30,6 +40,10 @@ uvx chopchat-wizard
 # or classic pip
 pip install chopchat-wizard
 ```
+
+> **Pre-release:** until the first PyPI release lands, install from the repo:
+> `uvx --from git+https://github.com/justrtfm-ai/chopchat-wizard chopchat-wizard`
+> (or `pip install git+https://github.com/justrtfm-ai/chopchat-wizard`).
 
 ## Wire up your IDE
 
@@ -53,7 +67,8 @@ The wizard speaks stdio and needs your API key. Pick your client:
 
 ### Claude Desktop
 
-`%APPDATA%\Claude\claude_desktop_config.json`:
+`%APPDATA%\Claude\claude_desktop_config.json` (note the different top-level
+key — Claude uses `mcpServers`):
 
 ```json
 {
@@ -73,51 +88,87 @@ The wizard speaks stdio and needs your API key. Pick your client:
 claude mcp add chopchat-wizard -e CHOPCHAT_API_KEY=nak_td_… -- uvx chopchat-wizard
 ```
 
-### Cursor / others
+### Cursor
 
-Any client that speaks stdio MCP — same JSON shape as VS Code.
+`~/.cursor/mcp.json` — Cursor also uses `mcpServers`, unlike VS Code's
+`servers`:
+
+```json
+{
+  "mcpServers": {
+    "chopchat-wizard": {
+      "command": "uvx",
+      "args": ["chopchat-wizard"],
+      "env": { "CHOPCHAT_API_KEY": "nak_td_…" }
+    }
+  }
+}
+```
+
+Other stdio MCP clients use the same shape with whichever top-level key they
+document.
 
 ### The zero-install alternative
 
 Clients with **remote MCP** support (VS Code, Claude, …) can skip this package
 entirely and connect straight to the hosted Streamable HTTP endpoint:
-`https://chopchat.ai/mcp` with your API key (`Authorization: Bearer nak_td_…`
-or `X-API-Key`).
+
+```
+https://knowledge.chopchat.ai/mcp
+```
+
+with your API key as `Authorization: Bearer nak_td_…` or `X-API-Key`. The
+endpoint accepts both `/mcp` and `/mcp/` directly. It is metered exactly like
+the stdio wizard.
+
+## Tool arguments
+
+| argument | meaning |
+|---|---|
+| `query` | the question or topic |
+| `top_k` | results to return, 1–50 (default 8) |
+| `version` | TouchDesigner build, e.g. `"2025.19830"`; matching chunks are boosted |
+| `strict_version` | return only version-matching chunks |
+| `app_version` | optional editor session-digest fallback for `version` |
+| `error_texts` / `op_names` | optional session-digest hints (keyword arm only, never persisted) |
+| `prior_user_message` / `prior_answer_digest` | optional previous turn, so an ack/thanks can skip retrieval |
 
 ## Self-hosting
 
 Running the [self-host stack](https://github.com/justrtfm-ai/chopchat-self)?
-Enable the wizard profile and point the wizard at your local gateway:
-
-```powershell
-docker compose --profile wizard up -d
-```
-
-Then in your MCP client config:
+The knowledge gateway is part of its **default** profile, so
+`http://127.0.0.1:8001/mcp` is already there. Point the wizard at it with
+`--local` — the gateway is open while it has no API keys of its own, and the
+wizard refuses to start keyless without that flag so you can't accidentally
+run against the hosted gateway:
 
 ```json
 {
   "command": "uvx",
-  "args": ["chopchat-wizard", "--gateway-url", "http://localhost:8001"],
-  "env": { "CHOPCHAT_API_KEY": "nak_td_…" }
+  "args": ["chopchat-wizard", "--gateway-url", "http://127.0.0.1:8001", "--local"]
 }
 ```
 
-(or `CHOPCHAT_GATEWAY_URL=http://localhost:8001` — the gateway embeds
-server-side against your local Qdrant, and stays open while no API keys exist).
+(or set `CHOPCHAT_GATEWAY_URL=http://127.0.0.1:8001` plus `--local`.) The
+gateway embeds server-side against your local Qdrant. Once you create a key on
+the local gateway, pass it with `--api-key` (and drop `--local`).
 
 ## CLI
 
 ```
-chopchat-wizard [--api-key KEY] [--gateway-url URL] [--collection NAME] [--name NAME]
+chopchat-wizard [--api-key KEY] [--gateway-url URL] [--collection NAME] [--name NAME] [--local] [--version]
 ```
+
+`--local` runs keyless against a self-hosted gateway. `--version` prints the
+package version.
 
 | | env | default |
 |---|---|---|
-| API key | `CHOPCHAT_API_KEY` | — (required) |
-| Gateway | `CHOPCHAT_GATEWAY_URL` | `https://chopchat.ai` |
+| API key | `CHOPCHAT_API_KEY` | — (required unless `--local`) |
+| Gateway | `CHOPCHAT_GATEWAY_URL` | `https://knowledge.chopchat.ai` |
 | Collection | `CHOPCHAT_COLLECTION` | server-side default |
 | Server name | `CHOPCHAT_WIZARD_NAME` | `chopchat-wizard` |
+| Timeout (s) | `CHOPCHAT_TIMEOUT` | `60` |
 
 ## License
 
