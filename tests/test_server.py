@@ -22,7 +22,7 @@ def test_resolve_settings_defaults():
     s = resolve_settings(api_key="nak_td_test", gateway_url=None,
                          collection=None, name=None)
     assert s["gateway_url"] == DEFAULT_GATEWAY_URL
-    assert s["gateway_url"] == "https://knowledge.chopchat.ai"
+    assert s["gateway_url"] == "https://knowledge.chopchat.io"
     assert s["name"] == DEFAULT_SERVER_NAME
     assert s["api_key"] == "nak_td_test"
 

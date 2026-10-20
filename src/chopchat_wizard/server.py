@@ -5,7 +5,7 @@ the ChopChat community knowledge base (RAG over forum, docs and chat) - one
 tool, no patch-editing capability, composes with any other MCP.
 
 Talks to the ChopChat knowledge gateway:
-- hosted (default):   https://knowledge.chopchat.ai - auth via your
+- hosted (default):   https://knowledge.chopchat.io - auth via your
   ``nak_td_...`` API key (free account, metered: 5 knowledge reads/day on the
   free plan; every stateless tool call retrieves and counts)
 - self-hosted stack:  your local gateway (``CHOPCHAT_GATEWAY_URL``, e.g.
@@ -15,7 +15,7 @@ Talks to the ChopChat knowledge gateway:
 
 The gateway embeds server-side; nothing to install beyond this package.
 Queries are logged by the gateway for attribution and abuse prevention; see
-the privacy policy (https://chopchat.ai/privacy).
+the privacy policy (https://chopchat.io/privacy).
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from __future__ import annotations
 import os
 from typing import Any, Dict, List, Optional
 
-DEFAULT_GATEWAY_URL = "https://knowledge.chopchat.ai"
+DEFAULT_GATEWAY_URL = "https://knowledge.chopchat.io"
 DEFAULT_SERVER_NAME = "chopchat-wizard"
 DEFAULT_TIMEOUT = 60.0
 
@@ -82,7 +82,7 @@ def resolve_settings(
     if require_key and not settings["api_key"]:
         raise WizardConfigError(
             "missing API key - set CHOPCHAT_API_KEY (or pass --api-key). "
-            "Create one at https://chopchat.ai (Dashboard -> self-host). "
+            "Create one at https://chopchat.io (Dashboard -> self-host). "
             "Against a local self-host gateway pass --local to run keyless."
         )
     return settings

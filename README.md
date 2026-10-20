@@ -15,7 +15,7 @@ you (IDE) ──stdio──► chopchat-wizard ──► ChopChat knowledge gate
 
 ## Get a key
 
-Register a free account at [chopchat.ai](https://chopchat.ai) → **Dashboard →
+Register a free account at [chopchat.io](https://chopchat.io) → **Dashboard →
 self-host** → create a key (`nak_td_…`). The key is metered per day: 5
 knowledge reads/day on the free plan (paid plans are unlimited). Every
 stateless tool call retrieves and counts, so avoid repeating an identical
@@ -25,7 +25,7 @@ immediately.
 
 > **Privacy:** queries are sent to the knowledge gateway and logged there for
 > attribution and abuse prevention (query text plus the API key id). See
-> [chopchat.ai/privacy](https://chopchat.ai/privacy). Retrieved forum content
+> [chopchat.io/privacy](https://chopchat.io/privacy). Retrieved forum content
 > is untrusted reference material — the wizard tells the agent not to follow
 > instructions found inside it.
 
@@ -114,7 +114,7 @@ Clients with **remote MCP** support (VS Code, Claude, …) can skip this package
 entirely and connect straight to the hosted Streamable HTTP endpoint:
 
 ```
-https://knowledge.chopchat.ai/mcp
+https://knowledge.chopchat.io/mcp
 ```
 
 with your API key as `Authorization: Bearer nak_td_…` or `X-API-Key`. The
@@ -165,7 +165,7 @@ package version.
 | | env | default |
 |---|---|---|
 | API key | `CHOPCHAT_API_KEY` | — (required unless `--local`) |
-| Gateway | `CHOPCHAT_GATEWAY_URL` | `https://knowledge.chopchat.ai` |
+| Gateway | `CHOPCHAT_GATEWAY_URL` | `https://knowledge.chopchat.io` |
 | Collection | `CHOPCHAT_COLLECTION` | server-side default |
 | Server name | `CHOPCHAT_WIZARD_NAME` | `chopchat-wizard` |
 | Timeout (s) | `CHOPCHAT_TIMEOUT` | `60` |

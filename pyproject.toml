@@ -31,7 +31,7 @@ dependencies = [
 chopchat-wizard = "chopchat_wizard.__main__:main"
 
 [project.urls]
-Homepage = "https://chopchat.ai"
+Homepage = "https://chopchat.io"
 Repository = "https://github.com/justrtfm-ai/chopchat-wizard"
 
 [tool.hatch.build.targets.wheel]
