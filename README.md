@@ -17,9 +17,11 @@ you (IDE) ──stdio──► chopchat-wizard ──► ChopChat knowledge gate
 
 Register a free account at [chopchat.io](https://chopchat.io) → **Dashboard →
 self-host** → create a key (`nak_td_…`). The key is metered per day: 5
-knowledge reads/day on the free plan (paid plans are unlimited). Every
-stateless tool call retrieves and counts, so avoid repeating an identical
-search; pass `prior_user_message`/`prior_answer_digest` when the agent has
+free slots/day on the free plan (paid plans are unlimited). Searches
+close together share a slot: the first search claims one, and up to 4
+searches within 3 minutes count once, so an agent working through one
+prompt usually costs a single slot. Avoid repeating an identical search;
+pass `prior_user_message`/`prior_answer_digest` when the agent has
 them and the gateway can skip a duplicate turn. Revoked keys stop working
 immediately.
 
@@ -47,7 +49,13 @@ pip install chopchat-wizard
 
 ## Wire up your IDE
 
-The wizard speaks stdio and needs your API key. Pick your client:
+**Using the ChopChat plugin in TouchDesigner?** Skip all of this: in the
+chat, **TDMCP → Your IDE → Add** writes the hosted knowledge MCP (and the
+local device simulator) into VS Code, Claude Code or Cursor, with a key
+created for that PC from your account. See
+[chopchat.io/docs/ide](https://chopchat.io/docs/ide).
+
+By hand: the wizard speaks stdio and needs your API key. Pick your client:
 
 ### VS Code
 

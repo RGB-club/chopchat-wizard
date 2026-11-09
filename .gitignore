@@ -8,3 +8,11 @@
 .env
 __pycache__/
 *.pyc
+
+# secrets: never commit
+.env.*
+!.env*.example
+*.pem
+*.key
+*.p12
+*.pfx
