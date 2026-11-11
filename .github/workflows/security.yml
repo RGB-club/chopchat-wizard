@@ -5,11 +5,8 @@ name: security
 # job required in branch protection to make it gate merges.
 
 on:
-  push:
-    branches: [main, staging]
-  pull_request:
-  schedule:
-    - cron: "35 6 * * 1" # weekly — catches advisories published after a push
+  # Auto-triggers (push/PR/weekly schedule) are disabled to control GitHub
+  # Actions minutes; run it by hand under Actions → security → Run workflow.
   workflow_dispatch:
 
 permissions:
