@@ -1,9 +1,14 @@
 name: CI
 
 on:
-  push:
-    branches: ["**"]
+  # push-all-branches trigger removed to control Actions minutes; runs on PR +
+  # on demand. A newer run on the same branch cancels the previous one.
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
