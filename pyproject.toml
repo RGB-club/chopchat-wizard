@@ -9,7 +9,7 @@ description = "ChopChat Wizard — knowledge-only MCP for IDE agents: community 
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
-authors = [{ name = "justrtfm" }]
+authors = [{ name = "RGB Club GmbH" }]
 keywords = ["mcp", "touchdesigner", "rag", "knowledge", "ai"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -32,7 +32,7 @@ chopchat-wizard = "chopchat_wizard.__main__:main"
 
 [project.urls]
 Homepage = "https://chopchat.io"
-Repository = "https://github.com/justrtfm-ai/chopchat-wizard"
+Repository = "https://github.com/RGB-club/chopchat-wizard"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/chopchat_wizard"]

@@ -1,6 +1,6 @@
 # chopchat-wizard — License
 
-Copyright (c) 2025-2026 justrtfm
+Copyright (c) 2025-2026 RGB Club GmbH
 
 ## Business Source License 1.1
 
@@ -9,7 +9,7 @@ This software is licensed under the **Business Source License 1.1**
 
 Parameters:
 
-- **Licensor:** justrtfm
+- **Licensor:** RGB Club GmbH
 - **Additional Use Grant:** Production use is permitted for any commercial
   internal use, but NOT hosting/reselling the software as a service to third
   parties for monetary compensation.

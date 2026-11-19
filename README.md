@@ -44,8 +44,8 @@ pip install chopchat-wizard
 ```
 
 > **Pre-release:** until the first PyPI release lands, install from the repo:
-> `uvx --from git+https://github.com/justrtfm-ai/chopchat-wizard chopchat-wizard`
-> (or `pip install git+https://github.com/justrtfm-ai/chopchat-wizard`).
+> `uvx --from git+https://github.com/RGB-club/chopchat-wizard chopchat-wizard`
+> (or `pip install git+https://github.com/RGB-club/chopchat-wizard`).
 
 ## Wire up your IDE
 
@@ -143,7 +143,7 @@ the stdio wizard.
 
 ## Self-hosting
 
-Running the [self-host stack](https://github.com/justrtfm-ai/chopchat-self)?
+Running the [self-host stack](https://github.com/RGB-club/chopchat-self)?
 The knowledge gateway is part of its **default** profile, so
 `http://127.0.0.1:8001/mcp` is already there. Point the wizard at it with
 `--local` — the gateway is open while it has no API keys of its own, and the
