@@ -9,7 +9,7 @@ description = "ChopChat Wizard — knowledge-only MCP for IDE agents: community 
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
-authors = [{ name = "RGB Club GmbH" }]
+authors = [{ name = "RGB Club FlexCo" }]
 keywords = ["mcp", "touchdesigner", "rag", "knowledge", "ai"]
 classifiers = [
     "Development Status :: 4 - Beta",
