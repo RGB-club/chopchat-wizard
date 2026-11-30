@@ -43,10 +43,6 @@ uvx chopchat-wizard
 pip install chopchat-wizard
 ```
 
-> **Pre-release:** until the first PyPI release lands, install from the repo:
-> `uvx --from git+https://github.com/RGB-club/chopchat-wizard chopchat-wizard`
-> (or `pip install git+https://github.com/RGB-club/chopchat-wizard`).
-
 ## Wire up your IDE
 
 **Using the ChopChat plugin in TouchDesigner?** Skip all of this: in the
