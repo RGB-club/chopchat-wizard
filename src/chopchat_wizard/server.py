@@ -6,7 +6,7 @@ tool, no patch-editing capability, composes with any other MCP.
 
 Talks to the ChopChat knowledge gateway:
 - hosted (default):   https://knowledge.chopchat.io - auth via your
-  ``nak_td_...`` API key (free account, metered: 5 free slots/day; up to 4
+  ``nak_td_...`` API key (free account, metered: 7 free slots/day; up to 4
   searches within 3 minutes share one slot)
 - self-hosted stack:  your local gateway (``CHOPCHAT_GATEWAY_URL``, e.g.
   ``http://127.0.0.1:8001`` - the self-host compose runs the gateway as part

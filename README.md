@@ -5,7 +5,7 @@ Code, Cursor, Kilo, …) the ChopChat community knowledge base — RAG over foru
 threads, official docs and chat — as one tool: `search_community_knowledge`.
 
 Deliberately **slim**: no patch-editing, no editor control. It composes with
-any other MCP (an editor MCP, TWOZERO, …) or works entirely on its own.
+any other MCP (TDMCP, TWOZERO, …) or works entirely on its own.
 
 ```
 you (IDE) ──stdio──► chopchat-wizard ──► ChopChat knowledge gateway
@@ -16,7 +16,7 @@ you (IDE) ──stdio──► chopchat-wizard ──► ChopChat knowledge gate
 ## Get a key
 
 Register a free account at [chopchat.io](https://chopchat.io) → **Dashboard →
-self-host** → create a key (`nak_td_…`). The key is metered per day: 5
+self-host** → create a key (`nak_td_…`). The key is metered per day: 7
 free slots/day on the free plan (paid plans are unlimited). Searches
 close together share a slot: the first search claims one, and up to 4
 searches within 3 minutes count once, so an agent working through one
